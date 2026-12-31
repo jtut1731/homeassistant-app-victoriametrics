@@ -1,5 +1,7 @@
-## Unreleased
+## 1.159.0.1
 
+- Includes VictoriaMetrics 1.159.0
+  See the full changelog: https://docs.victoriametrics.com/victoriametrics/changelog/#v11590
 - After a Home Assistant restore, the database is restored from its backup copy automatically
 - The app starts before Home Assistant and stops after it
 - Added a health check, so Home Assistant can tell when the database stops responding

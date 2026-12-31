@@ -1,5 +1,5 @@
 name: VictoriaMetrics
-version: "1.159.0"
+version: "1.159.0.1"
 slug: victoria_metrics
 image: ghcr.io/jtut1731/homeassistant-app-victoriametrics
 url: https://github.com/jtut1731/homeassistant-app-victoriametrics
