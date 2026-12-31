@@ -30,4 +30,9 @@ RUN chmod a+x /vmbackup-prod && ln -sf /vmbackup-prod /usr/local/bin/vmbackup
 RUN chmod a+x /vmrestore-prod && ln -sf /vmrestore-prod /usr/local/bin/vmrestore
 RUN chmod a+x /start-victoria-metrics
 
+# Home Assistant can restart an unhealthy app, so the long start period leaves
+# time for a slow restore or migration. HTTPS is for -tls in additionalArguments.
+HEALTHCHECK --start-period=1h --start-interval=5s --interval=30s --timeout=10s --retries=5 \
+    CMD curl -fsS http://127.0.0.1:8428/health || curl -fsSk https://127.0.0.1:8428/health || exit 1
+
 CMD [ "/start-victoria-metrics"]

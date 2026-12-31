@@ -1,3 +1,10 @@
+## Unreleased
+
+- After a Home Assistant restore, the database is restored from its backup copy automatically
+- The app starts before Home Assistant and stops after it
+- Added a health check, so Home Assistant can tell when the database stops responding
+- If VictoriaMetrics rejects `additionalArguments`, the app now stops with an error. Before, it ran without them
+
 ## 1.159.0
 
 - Includes VictoriaMetrics 1.159.0

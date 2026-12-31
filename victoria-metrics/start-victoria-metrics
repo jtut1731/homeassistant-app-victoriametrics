@@ -31,13 +31,40 @@ migrate_legacy_data() {
     date -u +"%Y-%m-%dT%H:%M:%SZ" > "$MIGRATION_MARKER"
 }
 
-backup_data() {
+set_backup_dir() {
     BACKUP_BASE_DIR="/data/victoria-metrics-backup"
     if bashio::config.true 'backupToShare'; then
         BACKUP_BASE_DIR="/share/victoria-metrics-backup"
     fi
 
     BACKUP_DIR="${BACKUP_BASE_DIR}/current"
+}
+
+# Home Assistant backups hold the vmbackup copy, not the live database. After a
+# Home Assistant restore there is a copy but no database, so put it back.
+restore_backup() {
+    set_backup_dir
+
+    # vmrestore leaves this file behind when it is interrupted.
+    if [ -f "${DATA_DIR}/restore-in-progress" ]; then
+        bashio::log.warning "The last restore did not finish. Trying again."
+    elif is_non_empty_dir "$DATA_DIR" || ! is_non_empty_dir "$BACKUP_DIR"; then
+        return
+    fi
+
+    bashio::log.info "No database found. Restoring it from ${BACKUP_DIR}"
+    if ! vmrestore -src="fs://${BACKUP_DIR}" -storageDataPath="$DATA_DIR"; then
+        bashio::log.fatal "Could not restore the database from ${BACKUP_DIR}. Not starting with an empty database, because the next backup would replace the copy. See the error above."
+        exit 1
+    fi
+
+    # Don't also import an old /share database into the restored one.
+    date -u +"%Y-%m-%dT%H:%M:%SZ" > "$MIGRATION_MARKER"
+    bashio::log.info "The database was restored from ${BACKUP_DIR}"
+}
+
+backup_data() {
+    set_backup_dir
     TMP_BACKUP_DIR="${BACKUP_BASE_DIR}/.current.tmp"
 
     bashio::log.info "Creating VictoriaMetrics backup in ${BACKUP_DIR}"
@@ -59,6 +86,7 @@ if [ "${1:-}" = "backup" ]; then
     exit 0
 fi
 
+restore_backup
 migrate_legacy_data
 cd "$DATA_DIR"
 
@@ -93,9 +121,6 @@ fi
 
 if ! "/victoria-metrics-prod" $ARGS $USER_ARGS
 then
-    bashio::log.error "Error starting victoria metrics, retrying without \`additionalArguments\`: ${USER_ARGS}"
-    if ! "/victoria-metrics-prod" $ARGS
-    then
-        bashio::log.fatal "Error starting victoria metrics"
-    fi
+    bashio::log.fatal "VictoriaMetrics stopped with an error. See the message above. If it mentions a flag, check the additionalArguments option."
+    exit 1
 fi

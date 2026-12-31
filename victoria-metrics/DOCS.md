@@ -41,6 +41,16 @@ This keeps the database under `/data` during normal operation and gives Home Ass
 
 If `backupToShare` is enabled, the `vmbackup` output is written to `/share/victoria-metrics-backup/current` instead. This can be useful when an external backup system can read the Home Assistant `share` folder but cannot access app data.
 
+The backup copy stays in place between backups, so the app needs about twice the size of the database in disk space.
+
+### Restoring
+
+Restore the app from a Home Assistant backup as usual. When the app starts without a database and finds a backup copy, it restores the copy before starting VictoriaMetrics. It never replaces an existing database.
+
+If `backupToShare` is enabled, restore the `share` folder as well, because that is where the copy is.
+
+If the restore fails, the app stops with an error instead of starting with an empty database.
+
 ## Configuration
 
 ### Retention
@@ -63,6 +73,8 @@ You can use advanced configuration options of VictoriaMetrics using parameters.
 As an example add HomeAssistant SSL certificates using the following option:
 
 ```-tls -tlsCertFile=/ssl/fullchain.pem -tlsKeyFile=/ssl/privkey.pem```
+
+If VictoriaMetrics does not accept an argument, the app stops and the reason is in its log.
 
 ### Sending data to VictoriaMetrics
 
