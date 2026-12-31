@@ -1,3 +1,8 @@
+## 1.159.0
+
+- Includes VictoriaMetrics 1.159.0
+  See the full changelog: https://docs.victoriametrics.com/victoriametrics/changelog/#v11590
+
 ## 1.130.0
 
 - Updated to VictoriaMetrics 1.130.0

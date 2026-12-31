@@ -4,7 +4,7 @@ FROM $BUILD_FROM
 COPY start-victoria-metrics /
 COPY prometheus.tpl /
 WORKDIR /data
-ARG VERSION=v1.148.0
+ARG VERSION=v1.159.0
 
 # Commands are separated with ";" because "set -e" does not stop on failures
 # inside "&&" chains.
