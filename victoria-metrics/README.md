@@ -1,8 +1,8 @@
-# Home Assistant Add-on VictoriaMetrics Time Series Database
+# Home Assistant App: VictoriaMetrics Time Series Database
 
 If you are looking for an efficient and easy to use way for long term storage of your Home Assistant data - just use VictoriaMetrics.
 
-This add-on makes it easy to run a Victoria Metrics Time Series Database on Home Assistant OS on ARM64 systems like Raspberry Pi 4 and many others (aarch64, amd64).
+This app makes it easy to run a Victoria Metrics Time Series Database on Home Assistant OS on ARM64 systems like Raspberry Pi 4 and many others (aarch64, amd64).
 
 ## Replacement for InfluxDB and Prometheus
 
@@ -28,26 +28,26 @@ There are many reasons to switch to Victoria Metrics. Compared to other products
 [VictoriaMetrics vs. InfluxDB vs. Timescale](https://valyala.medium.com/when-size-matters-benchmarking-victoriametrics-vs-timescale-and-influxdb-6035811952d4)
 
 
-This add-on continues the work of Andreas Habel whose [hassio-victoriametrics](https://github.com/Exceptionfault/hassio-victoriametrics) add-on was not updated since 2021.
+This app continues the work of Andreas Habel whose [hassio-victoriametrics](https://github.com/Exceptionfault/hassio-victoriametrics) app was not updated since 2021.
 I developed this mainly for my purpose running VictoriaMetrics on my Raspberry Pi 4 running Home Assistant Operating System.
 The direction of InfluxDB 2.0 was not what I wanted in combination with Grafana so VictoriaMetrics Time Series Database was the best choice.
 
 ## Installation and configuration
 
-1. Add the repository. (Quick link: [![Open your Home Assistant instance and show the Supervisor add-on store.](https://my.home-assistant.io/badges/supervisor_addon.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjtut1731%2Fhomeassistant-victoriametrics) )
-    * **Add the repository** (click 3 dots on the top right of the screen). Repository URL: *https://github.com/jtut1731/homeassistant-victoriametrics*
+1. Add the repository. (Quick link: [![Open your Home Assistant instance and show the Supervisor app store.](https://my.home-assistant.io/badges/supervisor_addon.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjtut1731%2Fhomeassistant-app-victoriametrics) )
+    * **Add the repository** (click 3 dots on the top right of the screen). Repository URL: *https://github.com/jtut1731/homeassistant-app-victoriametrics*
     * Refresh/reload your browser tab/window
 
-2. **Install** the add-on:
-    * Find, and **install** the Victoria Metrics add-on
+2. **Install** the app:
+    * Find, and **install** the Victoria Metrics app
 
 3. Configure Victoria Metrics
-   > Read the [addon documentation](DOCS.md) which can also be found on the **Documentation tab** of the [Victoria Metrics addon configuration](https://my.home-assistant.io/redirect/supervisor_addon/?addon=victoria_metrics) in the Home Assistant settings.
+   > Read the [app documentation](DOCS.md) which can also be found on the **Documentation tab** of the [Victoria Metrics app configuration](https://my.home-assistant.io/redirect/supervisor_addon/?addon=victoria_metrics) in the Home Assistant settings.
 
-4. **Start** the *Victoria Metrics* add-on
+4. **Start** the *Victoria Metrics* app
 
 5. **Add the *influxdb* integration** to your Home Assistant configuration
-   > Instructions for adding and configuring the influxdb integration are in the [addon documentation](DOCS.md) which can also be found on the **Documentation tab** of the [Victoria Metrics addon configuration](https://my.home-assistant.io/redirect/supervisor_addon/?addon=victoria_metrics).
+   > Instructions for adding and configuring the influxdb integration are in the [app documentation](DOCS.md) which can also be found on the **Documentation tab** of the [Victoria Metrics app configuration](https://my.home-assistant.io/redirect/supervisor_addon/?addon=victoria_metrics).
 
     > Don't forget to restart Home Assistant!
 

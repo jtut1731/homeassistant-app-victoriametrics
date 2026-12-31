@@ -87,7 +87,7 @@ USER_ARGS="$(bashio::config 'additionalArguments')"
 
 if [[ "$USER_ARGS" =~ (^|[[:space:]])-storageDataPath($|[=[:space:]]) ]]
 then
-    bashio::log.fatal "Do not set -storageDataPath in additionalArguments; this add-on stores VictoriaMetrics data in ${DATA_DIR}."
+    bashio::log.fatal "Do not set -storageDataPath in additionalArguments; this app stores VictoriaMetrics data in ${DATA_DIR}."
     exit 1
 fi
 

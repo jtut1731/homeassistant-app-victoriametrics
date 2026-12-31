@@ -1,23 +1,23 @@
-# Home Assistant Add-on VictoriaMetrics Time Series Database
+# Home Assistant App: VictoriaMetrics Time Series Database
 
 > [!NOTE]
 > This is a personal app, based on [VictoriaMetrics-Community/homeassistant-addon-victoriametrics](https://github.com/VictoriaMetrics-Community/homeassistant-addon-victoriametrics). It differs in three ways:
 >
-> - The database is stored in the add-on's own `/data` folder instead of `/share`.
-> - Home Assistant backups include a consistent copy of the database, made without stopping the add-on.
+> - The database is stored in the app's own `/data` folder instead of `/share`.
+> - Home Assistant backups include a consistent copy of the database, made without stopping the app.
 > - New VictoriaMetrics releases are built, tested and published automatically.
 >
 > It is shared as is, without support. The [Home Assistant Community Apps](https://github.com/hassio-addons/app-victoriametrics) repository has a separately maintained VictoriaMetrics app.
 
-[![Latest Release](https://img.shields.io/github/v/tag/jtut1731/homeassistant-victoriametrics?style=flat-square&color=661d76)](https://github.com/jtut1731/homeassistant-victoriametrics/releases/latest) [![Website](https://img.shields.io/website?url=http%3A%2F%2Fvictoriametrics.community%2F&up_message=VictoriaMetrics.Community&up_color=e94600&down_message=VictoriaMetrics.Community&down_color=ff0000&link=https%3A%2F%2Fvictoriametrics.community%2F)](https://victoriametrics.community/) [![GitHub license](https://img.shields.io/github/license/VictoriaMetrics/VictoriaMetrics.svg)](https://github.com/jtut1731/homeassistant-victoriametrics/blob/main/LICENSE) [![Slack](https://img.shields.io/badge/join%20slack-%23victoriametrics-brightgreen.svg)](https://slack.victoriametrics.com/) [![Twitter Follow](https://img.shields.io/twitter/follow/VictoriaMetrics?style=social)](https://x.com/VictoriaMetrics) [![Subreddit subscribers](https://img.shields.io/reddit/subreddit-subscribers/VictoriaMetrics?style=social)](https://www.reddit.com/r/VictoriaMetrics/) [![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=flat-squeare&logo=telegram&logoColor=white)](https://t.me/VictoriaMetrics_en)
+[![Latest Release](https://img.shields.io/github/v/tag/jtut1731/homeassistant-app-victoriametrics?style=flat-square&color=661d76)](https://github.com/jtut1731/homeassistant-app-victoriametrics/releases/latest) [![Website](https://img.shields.io/website?url=http%3A%2F%2Fvictoriametrics.community%2F&up_message=VictoriaMetrics.Community&up_color=e94600&down_message=VictoriaMetrics.Community&down_color=ff0000&link=https%3A%2F%2Fvictoriametrics.community%2F)](https://victoriametrics.community/) [![GitHub license](https://img.shields.io/github/license/VictoriaMetrics/VictoriaMetrics.svg)](https://github.com/jtut1731/homeassistant-app-victoriametrics/blob/main/LICENSE) [![Slack](https://img.shields.io/badge/join%20slack-%23victoriametrics-brightgreen.svg)](https://slack.victoriametrics.com/) [![Twitter Follow](https://img.shields.io/twitter/follow/VictoriaMetrics?style=social)](https://x.com/VictoriaMetrics) [![Subreddit subscribers](https://img.shields.io/reddit/subreddit-subscribers/VictoriaMetrics?style=social)](https://www.reddit.com/r/VictoriaMetrics/) [![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=flat-squeare&logo=telegram&logoColor=white)](https://t.me/VictoriaMetrics_en)
 
 <p align="center">
-   <img src="logo.png" width="300" alt="Home Assistant Add-on VictoriaMetrics Time Series Database">
+   <img src="logo.png" width="300" alt="Home Assistant App: VictoriaMetrics Time Series Database">
 </p>
 
 If you are looking for an efficient and easy to use way for long term storage of your Home Assistant data - just use VictoriaMetrics.
 
-This add-on makes it easy to run a VictoriaMetrics Time Series Database on Home Assistant OS on ARM64 systems like Raspberry Pi 4 or AMD64.
+This app makes it easy to run a VictoriaMetrics Time Series Database on Home Assistant OS on ARM64 systems like Raspberry Pi 4 or AMD64.
 
 ## Replacement for InfluxDB and Prometheus
 
@@ -44,26 +44,26 @@ There are many reasons to switch to VictoriaMetrics. Compared to other products 
 > * [Prometheus vs. VictoriaMetrics](https://last9.io/blog/prometheus-vs-victoriametrics/)
 
 
-This add-on continues the work of Andreas Habel whose [hassio-victoriametrics](https://github.com/Exceptionfault/hassio-victoriametrics) add-on was not updated since 2021.
+This app continues the work of Andreas Habel whose [hassio-victoriametrics](https://github.com/Exceptionfault/hassio-victoriametrics) app was not updated since 2021.
 I developed this mainly for my purpose running VictoriaMetrics on my Raspberry Pi 4 running Home Assistant Operating System.
 The direction of InfluxDB 2.0 was not what I wanted in combination with Grafana so VictoriaMetrics Time Series Database was the best choice.
 
 ## Installation and configuration
 
-1. Add the repository. (Quick link: [![Open your Home Assistant instance and show the Supervisor add-on store.](https://my.home-assistant.io/badges/supervisor_addon.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjtut1731%2Fhomeassistant-victoriametrics) )
-* **Add the repository** (click 3 dots on the top right of the screen). Repository URL: *https://github.com/jtut1731/homeassistant-victoriametrics*
+1. Add the repository. (Quick link: [![Open your Home Assistant instance and show the Supervisor app store.](https://my.home-assistant.io/badges/supervisor_addon.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjtut1731%2Fhomeassistant-app-victoriametrics) )
+* **Add the repository** (click 3 dots on the top right of the screen). Repository URL: *https://github.com/jtut1731/homeassistant-app-victoriametrics*
     * Refresh/reload your browser tab/window
 
-2. **Install** the add-on:
-    * Find, and **install** the VictoriaMetrics add-on
+2. **Install** the app:
+    * Find, and **install** the VictoriaMetrics app
 
 3. Configure VictoriaMetrics
-   > Read the [addon documentation](victoria-metrics/DOCS.md) which can also be found on the **Documentation tab** of the [VictoriaMetrics addon](https://my.home-assistant.io/redirect/supervisor_store/) in the Home Assistant settings.
+   > Read the [app documentation](victoria-metrics/DOCS.md) which can also be found on the **Documentation tab** of the [VictoriaMetrics app](https://my.home-assistant.io/redirect/supervisor_store/) in the Home Assistant settings.
 
-4. **Start** the *VictoriaMetrics* add-on
+4. **Start** the *VictoriaMetrics* app
 
 5. **Add the *influxdb* integration** to your Home Assistant configuration
-   > Instructions for adding and configuring the influxdb integration are in the [addon documentation](victoria-metrics/DOCS.md) which can also be found on the **Documentation tab** of the [VictoriaMetrics addon configuration](https://my.home-assistant.io/redirect/supervisor_store/).
+   > Instructions for adding and configuring the influxdb integration are in the [app documentation](victoria-metrics/DOCS.md) which can also be found on the **Documentation tab** of the [VictoriaMetrics app configuration](https://my.home-assistant.io/redirect/supervisor_store/).
 
     > Don't forget to restart Home Assistant!
 

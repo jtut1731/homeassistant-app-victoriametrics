@@ -2,23 +2,23 @@
 
 ## Installation and Configuration
 
-### Install the add-on
+### Install the app
 
-If you are reading this in the documentation tab of the add-on - you have already completed this step.
+If you are reading this in the documentation tab of the app - you have already completed this step.
 
 Otherwise:
-* Add the repository. (Quick link: [![Open your Home Assistant instance and show the Supervisor add-on store.](https://my.home-assistant.io/badges/supervisor_addon.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjtut1731%2Fhomeassistant-victoriametrics) )
-* Add the repository (click 3 dots on the top right of the screen). Repository URL: *https://github.com/jtut1731/homeassistant-victoriametrics*
+* Add the repository. (Quick link: [![Open your Home Assistant instance and show the Supervisor app store.](https://my.home-assistant.io/badges/supervisor_addon.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjtut1731%2Fhomeassistant-app-victoriametrics) )
+* Add the repository (click 3 dots on the top right of the screen). Repository URL: *https://github.com/jtut1731/homeassistant-app-victoriametrics*
 * Refresh/reload your browser tab/window
-* Install the add-on
-* Find, and **install** the VictoriaMetrics Add-on
+* Install the app
+* Find, and **install** the VictoriaMetrics App
 
 ### Steps to get everything running
 
-Once the add-on is installed:
+Once the app is installed:
 
-* Read the add-on documentation
-* Check the configuration page of the add-on to change retention time - default is 99 years
+* Read the app documentation
+* Check the configuration page of the app to change retention time - default is 99 years
 * Now you can press Start - the first start can take a minute or two
 * When the green circle shows up victoriametrics is running and ready for your data
 * Add influxdb integration to your homeassistant config (using the option `measurement_attr: entity_id` is recommended)
@@ -27,19 +27,19 @@ Once the add-on is installed:
 
 ## Data Storage
 
-VictoriaMetrics data is stored in the add-on's persistent `/data/victoria-metrics-data` folder. On the first start after upgrading to this version, existing data from `/share/victoria-metrics-data` is copied to `/data/victoria-metrics-data` if it has not already been migrated.
+VictoriaMetrics data is stored in the app's persistent `/data/victoria-metrics-data` folder. On the first start after upgrading to this version, existing data from `/share/victoria-metrics-data` is copied to `/data/victoria-metrics-data` if it has not already been migrated.
 
-The old `/share/victoria-metrics-data` folder is left in place as a safety copy, but VictoriaMetrics no longer reads from or writes to it. After verifying the add-on is running with the migrated data, you can remove the old folder manually if you want to reclaim space.
+The old `/share/victoria-metrics-data` folder is left in place as a safety copy, but VictoriaMetrics no longer reads from or writes to it. After verifying the app is running with the migrated data, you can remove the old folder manually if you want to reclaim space.
 
-If both `/share/victoria-metrics-data` and `/data/victoria-metrics-data` already contain files before migration is marked complete, the add-on refuses to start instead of risking an overwrite. Once migration has been marked complete, the old `/share/victoria-metrics-data` copy may still exist and is ignored. Move or remove one of those copies only if the add-on reports this startup error.
+If both `/share/victoria-metrics-data` and `/data/victoria-metrics-data` already contain files before migration is marked complete, the app refuses to start instead of risking an overwrite. Once migration has been marked complete, the old `/share/victoria-metrics-data` copy may still exist and is ignored. Move or remove one of those copies only if the app reports this startup error.
 
 ## Backups
 
-Before Home Assistant creates a backup, this add-on runs `vmbackup` inside the VictoriaMetrics container. The backup is written to `/data/victoria-metrics-backup/current`, while the live database files under `/data/victoria-metrics-data` are excluded from the raw add-on backup.
+Before Home Assistant creates a backup, this app runs `vmbackup` inside the VictoriaMetrics container. The backup is written to `/data/victoria-metrics-backup/current`, while the live database files under `/data/victoria-metrics-data` are excluded from the raw app backup.
 
-This keeps the database under `/data` during normal operation and gives Home Assistant a consistent VictoriaMetrics backup inside the add-on data folder to include in add-on backups.
+This keeps the database under `/data` during normal operation and gives Home Assistant a consistent VictoriaMetrics backup inside the app data folder to include in app backups.
 
-If `backupToShare` is enabled, the `vmbackup` output is written to `/share/victoria-metrics-backup/current` instead. This can be useful when an external backup system can read the Home Assistant `share` folder but cannot access add-on data.
+If `backupToShare` is enabled, the `vmbackup` output is written to `/share/victoria-metrics-backup/current` instead. This can be useful when an external backup system can read the Home Assistant `share` folder but cannot access app data.
 
 ## Configuration
 
@@ -52,7 +52,7 @@ See: https://github.com/VictoriaMetrics/VictoriaMetrics#retention
 ### Scrape Targets
 
 You can add scrape targets by creating scrape configuration
-files in the `/addon_configs/38721006_victoria_metrics` folder.
+files in the `/addon_configs/5afe6e3d_victoria_metrics` folder.
 Files ending with `.yml` and `.yaml` will be loaded as scrape
 configuration files using the [`scrape_config_files`](https://docs.victoriametrics.com/victoriametrics/vmagent/#loading-scrape-configs-from-multiple-files)
 option in the Victoria Metrics scrape configuration file.
@@ -73,7 +73,7 @@ With the option `measurement_attr: entity_id` you will get the `entity_id` as me
 ```yml
 influxdb:
   api_version: 1
-  host: <<<Hostname from Addon Page / IP / Custom Hostname / localhost (this works when running HAOS on ProxMox) >>>
+  host: <<<Hostname from App Page / IP / Custom Hostname / localhost (this works when running HAOS on ProxMox) >>>
   port: 8428
   max_retries: 3
   measurement_attr: entity_id
@@ -185,7 +185,7 @@ prometheus:
       - binary_sensor.*_internet_access
 ```
 
-Finally check the `prometheus.yml` of this addon and adjust IP of your installation. 
+Finally check the `prometheus.yml` of this app and adjust IP of your installation. 
 Also make sure to create a long-living token as `bearer_token` for authentication.
 -->
 

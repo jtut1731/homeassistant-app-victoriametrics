@@ -27,7 +27,7 @@ permissions:
 
 env:
   ARCHITECTURES: '["amd64", "aarch64"]'
-  IMAGE_NAME: homeassistant-victoriametrics
+  IMAGE_NAME: homeassistant-app-victoriametrics
 
 jobs:
   check:
