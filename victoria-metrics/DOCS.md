@@ -7,8 +7,8 @@
 If you are reading this in the documentation tab of the add-on - you have already completed this step.
 
 Otherwise:
-* Add the repository. (Quick link: [![Open your Home Assistant instance and show the Supervisor add-on store.](https://my.home-assistant.io/badges/supervisor_addon.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjtut1731%2Fhomeassistant-addon-victoriametrics) )
-* Add the repository (click 3 dots on the top right of the screen). Repository URL: *https://github.com/jtut1731/homeassistant-addon-victoriametrics*
+* Add the repository. (Quick link: [![Open your Home Assistant instance and show the Supervisor add-on store.](https://my.home-assistant.io/badges/supervisor_addon.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjtut1731%2Fhomeassistant-victoriametrics) )
+* Add the repository (click 3 dots on the top right of the screen). Repository URL: *https://github.com/jtut1731/homeassistant-victoriametrics*
 * Refresh/reload your browser tab/window
 * Install the add-on
 * Find, and **install** the VictoriaMetrics Add-on
@@ -52,7 +52,7 @@ See: https://github.com/VictoriaMetrics/VictoriaMetrics#retention
 ### Scrape Targets
 
 You can add scrape targets by creating scrape configuration
-files in the `/addons_config/8f49de54_victoria_metrics` folder.
+files in the `/addon_configs/38721006_victoria_metrics` folder.
 Files ending with `.yml` and `.yaml` will be loaded as scrape
 configuration files using the [`scrape_config_files`](https://docs.victoriametrics.com/victoriametrics/vmagent/#loading-scrape-configs-from-multiple-files)
 option in the Victoria Metrics scrape configuration file.

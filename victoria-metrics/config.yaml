@@ -2,7 +2,7 @@ name: VictoriaMetrics
 version: "1.148.0-pr83.2"
 slug: victoria_metrics
 image: ghcr.io/jtut1731/homeassistant-victoriametrics
-url: https://github.com/jtut1731/homeassistant-addon-victoriametrics
+url: https://github.com/jtut1731/homeassistant-victoriametrics
 description: Time Series Database for long term storage as replacement for Prometheus, InfluxDB or Graphite
 webui: "http://[HOST]:[PORT:8428]/"
 ingress: true

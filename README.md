@@ -1,7 +1,7 @@
 # Home Assistant Add-on VictoriaMetrics Time Series Database
 
 > [!NOTE]
-> This is a personal fork of [VictoriaMetrics-Community/homeassistant-addon-victoriametrics](https://github.com/VictoriaMetrics-Community/homeassistant-addon-victoriametrics). It differs in three ways:
+> This is a personal app, based on [VictoriaMetrics-Community/homeassistant-addon-victoriametrics](https://github.com/VictoriaMetrics-Community/homeassistant-addon-victoriametrics). It differs in three ways:
 >
 > - The database is stored in the add-on's own `/data` folder instead of `/share`.
 > - Home Assistant backups include a consistent copy of the database, made without stopping the add-on.
@@ -9,7 +9,7 @@
 >
 > It is shared as is, without support. The [Home Assistant Community Apps](https://github.com/hassio-addons/app-victoriametrics) repository has a separately maintained VictoriaMetrics app.
 
-[![Latest Release](https://img.shields.io/github/v/tag/jtut1731/homeassistant-addon-victoriametrics?style=flat-square&color=661d76)](https://github.com/jtut1731/homeassistant-addon-victoriametrics/releases/latest) [![Website](https://img.shields.io/website?url=http%3A%2F%2Fvictoriametrics.community%2F&up_message=VictoriaMetrics.Community&up_color=e94600&down_message=VictoriaMetrics.Community&down_color=ff0000&link=https%3A%2F%2Fvictoriametrics.community%2F)](https://victoriametrics.community/) [![GitHub license](https://img.shields.io/github/license/VictoriaMetrics/VictoriaMetrics.svg)](https://github.com/jtut1731/homeassistant-addon-victoriametrics/blob/main/LICENSE) [![Slack](https://img.shields.io/badge/join%20slack-%23victoriametrics-brightgreen.svg)](https://slack.victoriametrics.com/) [![Twitter Follow](https://img.shields.io/twitter/follow/VictoriaMetrics?style=social)](https://x.com/VictoriaMetrics) [![Subreddit subscribers](https://img.shields.io/reddit/subreddit-subscribers/VictoriaMetrics?style=social)](https://www.reddit.com/r/VictoriaMetrics/) [![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=flat-squeare&logo=telegram&logoColor=white)](https://t.me/VictoriaMetrics_en)
+[![Latest Release](https://img.shields.io/github/v/tag/jtut1731/homeassistant-victoriametrics?style=flat-square&color=661d76)](https://github.com/jtut1731/homeassistant-victoriametrics/releases/latest) [![Website](https://img.shields.io/website?url=http%3A%2F%2Fvictoriametrics.community%2F&up_message=VictoriaMetrics.Community&up_color=e94600&down_message=VictoriaMetrics.Community&down_color=ff0000&link=https%3A%2F%2Fvictoriametrics.community%2F)](https://victoriametrics.community/) [![GitHub license](https://img.shields.io/github/license/VictoriaMetrics/VictoriaMetrics.svg)](https://github.com/jtut1731/homeassistant-victoriametrics/blob/main/LICENSE) [![Slack](https://img.shields.io/badge/join%20slack-%23victoriametrics-brightgreen.svg)](https://slack.victoriametrics.com/) [![Twitter Follow](https://img.shields.io/twitter/follow/VictoriaMetrics?style=social)](https://x.com/VictoriaMetrics) [![Subreddit subscribers](https://img.shields.io/reddit/subreddit-subscribers/VictoriaMetrics?style=social)](https://www.reddit.com/r/VictoriaMetrics/) [![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=flat-squeare&logo=telegram&logoColor=white)](https://t.me/VictoriaMetrics_en)
 
 <p align="center">
    <img src="logo.png" width="300" alt="Home Assistant Add-on VictoriaMetrics Time Series Database">
@@ -50,8 +50,8 @@ The direction of InfluxDB 2.0 was not what I wanted in combination with Grafana 
 
 ## Installation and configuration
 
-1. Add the repository. (Quick link: [![Open your Home Assistant instance and show the Supervisor add-on store.](https://my.home-assistant.io/badges/supervisor_addon.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjtut1731%2Fhomeassistant-addon-victoriametrics) )
-* **Add the repository** (click 3 dots on the top right of the screen). Repository URL: *https://github.com/jtut1731/homeassistant-addon-victoriametrics*
+1. Add the repository. (Quick link: [![Open your Home Assistant instance and show the Supervisor add-on store.](https://my.home-assistant.io/badges/supervisor_addon.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjtut1731%2Fhomeassistant-victoriametrics) )
+* **Add the repository** (click 3 dots on the top right of the screen). Repository URL: *https://github.com/jtut1731/homeassistant-victoriametrics*
     * Refresh/reload your browser tab/window
 
 2. **Install** the add-on:
