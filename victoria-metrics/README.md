@@ -2,7 +2,7 @@
 
 If you are looking for an efficient and easy to use way for long term storage of your Home Assistant data - just use VictoriaMetrics.
 
-This add-on makes it easy to run a Victoria Metrics Time Series Database on Home Assistant OS on ARM64 systems like Raspberry Pi 4 and many others (armhf, armv7, aarch64, amd64).
+This add-on makes it easy to run a Victoria Metrics Time Series Database on Home Assistant OS on ARM64 systems like Raspberry Pi 4 and many others (aarch64, amd64).
 
 ## Replacement for InfluxDB and Prometheus
 
@@ -34,8 +34,8 @@ The direction of InfluxDB 2.0 was not what I wanted in combination with Grafana 
 
 ## Installation and configuration
 
-1. Add the repository. (Quick link: [![Open your Home Assistant instance and show the Supervisor add-on store.](https://my.home-assistant.io/badges/supervisor_addon.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FVictoriaMetrics-Community%2Fhomeassistant-addon-victoriametrics) )
-    * **Add the repository** (click 3 dots on the top right of the screen). Repository URL: *https://github.com/VictoriaMetrics-Community/homeassistant-addon-victoriametrics*
+1. Add the repository. (Quick link: [![Open your Home Assistant instance and show the Supervisor add-on store.](https://my.home-assistant.io/badges/supervisor_addon.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjtut1731%2Fhomeassistant-addon-victoriametrics) )
+    * **Add the repository** (click 3 dots on the top right of the screen). Repository URL: *https://github.com/jtut1731/homeassistant-addon-victoriametrics*
     * Refresh/reload your browser tab/window
 
 2. **Install** the add-on:

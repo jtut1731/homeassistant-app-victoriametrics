@@ -1,0 +1,157 @@
+name: Release
+
+# Daily: if VictoriaMetrics has a newer stable release, build and test the app
+# with it, publish the images, then bump the version on main. The version bump
+# is what makes Home Assistant offer the update, so it always comes last.
+#
+# Pushes to other branches only build and test. Nothing is published.
+
+on:
+  schedule:
+    - cron: "23 9 * * *"
+  workflow_dispatch:
+    inputs:
+      packaging_release:
+        description: Release packaging changes even if VictoriaMetrics has no new version
+        type: boolean
+        default: false
+  push:
+    branches-ignore:
+      - main
+
+concurrency:
+  group: release-${{ github.ref }}
+
+permissions:
+  contents: read
+
+env:
+  ARCHITECTURES: '["amd64", "aarch64"]'
+  IMAGE_NAME: homeassistant-victoriametrics
+
+jobs:
+  check:
+    name: Check for a new version
+    runs-on: ubuntu-24.04
+    outputs:
+      release: ${{ steps.version.outputs.release }}
+      publish: ${{ github.ref == 'refs/heads/main' }}
+      vm_version: ${{ steps.version.outputs.vm_version }}
+      app_version: ${{ steps.version.outputs.app_version }}
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Work out the version to release
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Branch builds always run, so changes can be tested before merging.
+          FORCE: ${{ inputs.packaging_release || github.ref != 'refs/heads/main' }}
+        run: |
+          latest="$(gh api repos/VictoriaMetrics/VictoriaMetrics/releases/latest --jq .tag_name)"
+          .github/scripts/next-version.sh "${latest}" "${FORCE}" | tee -a "${GITHUB_OUTPUT}"
+
+      - name: Prepare build matrix
+        id: matrix
+        uses: home-assistant/builder/actions/prepare-multi-arch-matrix@7412f0023ea9b6e58e8bb5059f1660f51376f49a # 2026.09.0
+        with:
+          architectures: ${{ env.ARCHITECTURES }}
+          image-name: ${{ env.IMAGE_NAME }}
+
+  build:
+    name: Build and test ${{ matrix.arch }}
+    needs: check
+    if: needs.check.outputs.release == 'true'
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      id-token: write # Sign images
+      packages: write # Push images
+    strategy:
+      matrix: ${{ fromJSON(needs.check.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build test image
+        uses: home-assistant/builder/actions/build-image@7412f0023ea9b6e58e8bb5059f1660f51376f49a # 2026.09.0
+        with:
+          arch: ${{ matrix.arch }}
+          build-args: VERSION=${{ needs.check.outputs.vm_version }}
+          container-registry-password: ${{ github.token }}
+          context: victoria-metrics
+          cosign: "false"
+          image: local/victoriametrics
+          image-tags: test
+          load: "true"
+          version: ${{ needs.check.outputs.app_version }}
+
+      - name: Test the app
+        run: .github/scripts/smoke-test.sh local/victoriametrics:test "${VM_VERSION}"
+        env:
+          VM_VERSION: ${{ needs.check.outputs.vm_version }}
+
+      - name: Publish ${{ matrix.arch }} image
+        if: needs.check.outputs.publish == 'true'
+        uses: home-assistant/builder/actions/build-image@7412f0023ea9b6e58e8bb5059f1660f51376f49a # 2026.09.0
+        with:
+          arch: ${{ matrix.arch }}
+          build-args: VERSION=${{ needs.check.outputs.vm_version }}
+          container-registry-password: ${{ github.token }}
+          context: victoria-metrics
+          image: ${{ matrix.image }}
+          image-tags: ${{ needs.check.outputs.app_version }}
+          push: "true"
+          version: ${{ needs.check.outputs.app_version }}
+
+  release:
+    name: Publish release
+    needs: [check, build]
+    if: needs.check.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # Commit the version bump and create the release
+      id-token: write # Sign the manifest
+      packages: write # Push the manifest
+    env:
+      APP_VERSION: ${{ needs.check.outputs.app_version }}
+      VM_VERSION: ${{ needs.check.outputs.vm_version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Publish multi-arch image
+        uses: home-assistant/builder/actions/publish-multi-arch-manifest@7412f0023ea9b6e58e8bb5059f1660f51376f49a # 2026.09.0
+        with:
+          architectures: ${{ env.ARCHITECTURES }}
+          container-registry-password: ${{ github.token }}
+          image-name: ${{ env.IMAGE_NAME }}
+          image-tags: |
+            ${{ env.APP_VERSION }}
+            latest
+
+      # GitHub creates new packages as private. Stop here rather than offer
+      # Home Assistant an update it cannot download.
+      - name: Check that anyone can download the image
+        run: |
+          image="${GITHUB_REPOSITORY_OWNER,,}/${IMAGE_NAME}"
+          token="$(curl -fsS "https://ghcr.io/token?scope=repository:${image}:pull" | jq -r .token || true)"
+          if ! curl -fsS -o /dev/null -H "Authorization: Bearer ${token}" \
+            -H "Accept: application/vnd.oci.image.index.v1+json" \
+            "https://ghcr.io/v2/${image}/manifests/${APP_VERSION}"; then
+            echo "::error::ghcr.io/${image}:${APP_VERSION} is not public. Set the package's visibility to Public, then re-run the failed job."
+            exit 1
+          fi
+
+      - name: Bump the version
+        run: |
+          .github/scripts/bump-version.sh "${APP_VERSION}" "${VM_VERSION}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Release ${APP_VERSION} with VictoriaMetrics ${VM_VERSION}"
+          git push origin HEAD:main
+
+      - name: Create the GitHub release
+        run: |
+          gh release create "${APP_VERSION}" --target "$(git rev-parse HEAD)" --title "${APP_VERSION}" \
+            --notes "Includes VictoriaMetrics [${VM_VERSION}](https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/${VM_VERSION})."

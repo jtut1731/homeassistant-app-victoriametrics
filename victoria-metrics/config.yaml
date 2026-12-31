@@ -1,6 +1,8 @@
 name: VictoriaMetrics
 version: "1.148.0-pr83.2"
 slug: victoria_metrics
+image: ghcr.io/jtut1731/homeassistant-victoriametrics
+url: https://github.com/jtut1731/homeassistant-addon-victoriametrics
 description: Time Series Database for long term storage as replacement for Prometheus, InfluxDB or Graphite
 webui: "http://[HOST]:[PORT:8428]/"
 ingress: true
@@ -13,11 +15,8 @@ ports:
 ports_description:
   2003/tcp: Extra connection
 arch:
-  - armhf
-  - armv7
   - aarch64
   - amd64
-#  - i386
 init: false
 backup: hot
 backup_pre: /start-victoria-metrics backup
